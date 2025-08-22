@@ -25,6 +25,8 @@ A weather app with a cyberpunk style! Check the weather for any city with a neon
 - Download or clone this repo.
 - Open index.html in a browser.
 - Make sure your API key is added.
+- If running through WSL, you'll have to bind WSL to localhost.
+  - Example with Python: `python3 -m http.server 8000 --bind 0.0.0.0`
 
 ## Future Ideas
 
