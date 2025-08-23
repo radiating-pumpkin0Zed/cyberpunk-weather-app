@@ -1,5 +1,3 @@
-const apiKey = 'YOUR_API_KEY_HERE' // Replace with your OpenWeatherMap API key;
-
 const cityInput = document.getElementById('city-input')
 const searchBtn = document.getElementById('search-btn')
 const cityName = document.getElementById('city-name')
@@ -20,18 +18,13 @@ async function getWeather() {
     const city = cityInput.value.trim();
     if(!city) return showError('Enter a city name!');
 
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
-
     try {
-        const response = await fetch(url);
+        const response = await fetch(`/api/weather/${encodeURIComponent(city)}`);
+        const data = await response.json();
+        
         if(!response.ok) {
-            if (response.status === 404) {
-                throw new Error('City not found');
-            } else {
-                throw new Error('Something Went wrong');
-            }
+            throw new Error(data.error || 'Something went wrong');
         }
-        const data =  await response.json();
 
         cityName.textContent = data.name
         temperature.textContent = `Temp: ${Math.round(data.main.temp)}°C`;
